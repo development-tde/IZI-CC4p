@@ -1143,7 +1143,11 @@ void Stepdown_SetCurrentCalc(uint16_t mA, volatile  stepdown_control_t *ctrl, ui
 	uint16_t mA_org = mA;
 	uint16_t vled_ad = ctrl->vled_raw_func();
 	uint16_t vin_ad = Analog_GetSupplyVoltageRaw();
-	
+
+	// Forward voltage monitor: the plain measured sample, before the MIN_VLED_MV floor and the
+	// top detector below (those are for the DAC/toff calculation only), 0 when the channel is off.
+	ctrl->vled_mon = (ctrl->level_curve16 > 0) ? ((vled_ad > vin_ad) ? vin_ad : vled_ad) : 0;
+
 	if(vled_ad < ADC_MV_RAW(MIN_VLED_MV))
 		vled_ad = ADC_MV_RAW(MIN_VLED_MV);										// If too low, use 5V so calculation will not fail
 	
@@ -2154,8 +2158,9 @@ void StepDown_SetOutputs()
 			stepdown_ctrl_chx[i].power = 0;								// No calculations done, set to 0 here
 			stepdown_ctrl_chx[i].vfled = 0;								// Needed in case of a strobe in fast or dynamic mode, else the vfled will keep rising and the power calculation will overflow/fail
 			stepdown_ctrl_chx[i].dac_data = 0;
+			stepdown_ctrl_chx[i].vled_mon = 0;							// Channel off: forward voltage monitor reads 0
 		}
-		
+
 		if(stepdown_ctrl_chx[i].pwm_new > 0)
 			on_before++;
 		StepDown_SetPwm(&stepdown_ctrl_chx[i], i);						// Set frequency and PWM							

@@ -53,6 +53,7 @@ struct stepdown_control_s {
 	volatile uint16_t stepdown_offtime;				// Current offtime in timer ticks
 	uint16_t mA;									// Current mA for channel
 	uint16_t vled_ad;				// Value where mA calc is done with
+	uint16_t vled_mon;				// Measured Vled (raw ADC) for the forward voltage monitor, 0 when the channel is off (as MoodSpot+)
 	uint16_t vled_max;				// Max since start
 	uint16_t toff;					// Toff time in ticks calculated
 	uint8_t no_change_cnt;			// Used to check changes in channel level

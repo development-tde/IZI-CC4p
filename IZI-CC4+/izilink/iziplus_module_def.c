@@ -795,7 +795,7 @@ uint8_t IziPlus_Module_MonitorValue(uint8_t ref, uint8_t *bfr)
 		{
 			vled = Adc_GetVled4();
 		}*/
-		vled = ADC_RAW_MV(stepdown_ctrl_chx[monitor_idx].vled_ad);
+		vled = ADC_RAW_MV(stepdown_ctrl_chx[monitor_idx].vled_mon);		// Measured, 0 when off (vled_ad is the control loop's top detector and keeps the last on-value)
 		
 		if(vled < 1000)
 			vled = 0;
