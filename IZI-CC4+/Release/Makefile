@@ -534,9 +534,9 @@ usb/device/usbdc.d \
 usb/usb_protocol.d \
 version.d
 
-OUTPUT_FILE_PATH +=IZI-CC4+.elf
+OUTPUT_FILE_PATH +=IZI-DriveCC4+.elf
 
-OUTPUT_FILE_PATH_AS_ARGS +=IZI-CC4+.elf
+OUTPUT_FILE_PATH_AS_ARGS +=IZI-DriveCC4+.elf
 
 ADDITIONAL_DEPENDENCIES:=
 
@@ -1174,14 +1174,14 @@ all: $(OUTPUT_FILE_PATH) $(ADDITIONAL_DEPENDENCIES)
 $(OUTPUT_FILE_PATH): $(OBJS) $(USER_OBJS) $(OUTPUT_FILE_DEP) $(LIB_DEP) $(LINKER_SCRIPT_DEP)
 	@echo Building target: $@
 	@echo Invoking: ARM/GNU Linker : 6.3.1
-	$(QUOTE)C:\Program Files (x86)\Atmel\Studio\7.0\toolchain\arm\arm-gnu-toolchain\bin\arm-none-eabi-gcc.exe$(QUOTE) -o$(OUTPUT_FILE_PATH_AS_ARGS) $(OBJS_AS_ARGS) $(USER_OBJS) $(LIBS) -mthumb -Wl,-Map="IZI-CC4+.map" --specs=nano.specs -Wl,--start-group -lm -lIZI-Lib-sam  -Wl,--end-group -L"..\\Device_Startup" -L"C:\projects\trunk\Izi-Lib-sam\Release"  -Wl,--gc-sections -mcpu=cortex-m4 -Tsame51j20a_flash_boot.ld  
+	$(QUOTE)C:\Program Files (x86)\Atmel\Studio\7.0\toolchain\arm\arm-gnu-toolchain\bin\arm-none-eabi-gcc.exe$(QUOTE) -o$(OUTPUT_FILE_PATH_AS_ARGS) $(OBJS_AS_ARGS) $(USER_OBJS) $(LIBS) -mthumb -Wl,-Map="IZI-DriveCC4+.map" --specs=nano.specs -Wl,--start-group -lm -lIZI-Lib-sam  -Wl,--end-group -L"..\\Device_Startup" -L"C:\projects\trunk\Izi-Lib-sam\Release"  -Wl,--gc-sections -mcpu=cortex-m4 -Tsame51j20a_flash_boot.ld  
 	@echo Finished building target: $@
-	"C:\Program Files (x86)\Atmel\Studio\7.0\toolchain\arm\arm-gnu-toolchain\bin\arm-none-eabi-objcopy.exe" -O binary "IZI-CC4+.elf" "IZI-CC4+.bin"
-	"C:\Program Files (x86)\Atmel\Studio\7.0\toolchain\arm\arm-gnu-toolchain\bin\arm-none-eabi-objcopy.exe" -O ihex -R .eeprom -R .fuse -R .lock -R .signature  "IZI-CC4+.elf" "IZI-CC4+.hex"
-	"C:\Program Files (x86)\Atmel\Studio\7.0\toolchain\arm\arm-gnu-toolchain\bin\arm-none-eabi-objcopy.exe" -j .eeprom --set-section-flags=.eeprom=alloc,load --change-section-lma .eeprom=0 --no-change-warnings -O binary "IZI-CC4+.elf" "IZI-CC4+.eep" || exit 0
-	"C:\Program Files (x86)\Atmel\Studio\7.0\toolchain\arm\arm-gnu-toolchain\bin\arm-none-eabi-objdump.exe" -h -S "IZI-CC4+.elf" > "IZI-CC4+.lss"
-	"C:\Program Files (x86)\Atmel\Studio\7.0\toolchain\arm\arm-gnu-toolchain\bin\arm-none-eabi-objcopy.exe" -O srec -R .eeprom -R .fuse -R .lock -R .signature  "IZI-CC4+.elf" "IZI-CC4+.srec"
-	"C:\Program Files (x86)\Atmel\Studio\7.0\toolchain\arm\arm-gnu-toolchain\bin\arm-none-eabi-size.exe" "IZI-CC4+.elf"
+	"C:\Program Files (x86)\Atmel\Studio\7.0\toolchain\arm\arm-gnu-toolchain\bin\arm-none-eabi-objcopy.exe" -O binary "IZI-DriveCC4+.elf" "IZI-DriveCC4+.bin"
+	"C:\Program Files (x86)\Atmel\Studio\7.0\toolchain\arm\arm-gnu-toolchain\bin\arm-none-eabi-objcopy.exe" -O ihex -R .eeprom -R .fuse -R .lock -R .signature  "IZI-DriveCC4+.elf" "IZI-DriveCC4+.hex"
+	"C:\Program Files (x86)\Atmel\Studio\7.0\toolchain\arm\arm-gnu-toolchain\bin\arm-none-eabi-objcopy.exe" -j .eeprom --set-section-flags=.eeprom=alloc,load --change-section-lma .eeprom=0 --no-change-warnings -O binary "IZI-DriveCC4+.elf" "IZI-DriveCC4+.eep" || exit 0
+	"C:\Program Files (x86)\Atmel\Studio\7.0\toolchain\arm\arm-gnu-toolchain\bin\arm-none-eabi-objdump.exe" -h -S "IZI-DriveCC4+.elf" > "IZI-DriveCC4+.lss"
+	"C:\Program Files (x86)\Atmel\Studio\7.0\toolchain\arm\arm-gnu-toolchain\bin\arm-none-eabi-objcopy.exe" -O srec -R .eeprom -R .fuse -R .lock -R .signature  "IZI-DriveCC4+.elf" "IZI-DriveCC4+.srec"
+	"C:\Program Files (x86)\Atmel\Studio\7.0\toolchain\arm\arm-gnu-toolchain\bin\arm-none-eabi-size.exe" "IZI-DriveCC4+.elf"
 	
 	
 
@@ -1193,5 +1193,5 @@ $(OUTPUT_FILE_PATH): $(OBJS) $(USER_OBJS) $(OUTPUT_FILE_DEP) $(LIB_DEP) $(LINKER
 clean:
 	-$(RM) $(OBJS_AS_ARGS) $(EXECUTABLES)  
 	-$(RM) $(C_DEPS_AS_ARGS)   
-	rm -rf "IZI-CC4+.elf" "IZI-CC4+.a" "IZI-CC4+.hex" "IZI-CC4+.bin" "IZI-CC4+.lss" "IZI-CC4+.eep" "IZI-CC4+.map" "IZI-CC4+.srec"
+	rm -rf "IZI-DriveCC4+.elf" "IZI-DriveCC4+.a" "IZI-DriveCC4+.hex" "IZI-DriveCC4+.bin" "IZI-DriveCC4+.lss" "IZI-DriveCC4+.eep" "IZI-DriveCC4+.map" "IZI-DriveCC4+.srec"
 	

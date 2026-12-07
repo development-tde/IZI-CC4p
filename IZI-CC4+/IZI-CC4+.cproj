@@ -443,7 +443,7 @@
     </ToolchainSettings>
     <PreBuildEvent>call $(MSBuildProjectDirectory)\Release\aprebuild.bat</PreBuildEvent>
     <PostBuildEvent>call $(MSBuildProjectDirectory)\Release\amerge.bat</PostBuildEvent>
-    <OutputFileName>IZI-CC4+</OutputFileName>
+    <OutputFileName>IZI-DriveCC4+</OutputFileName>
     <OutputFileExtension>.elf</OutputFileExtension>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)' == 'Debug' ">

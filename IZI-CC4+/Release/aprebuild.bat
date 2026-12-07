@@ -1,1 +1,1 @@
-IziVersionBuilder.exe ..\version.c IZI-CC4+.hex
+IziVersionBuilder.exe ..\version.c IZI-DriveCC4+.hex
