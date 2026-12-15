@@ -151,11 +151,33 @@ void ReportStackSize(uint32_t stackSize, uint8_t task_enum)
 	OS_TRACE_INFO("Stack: %.10s %d percent (%d/%d)\r\n", xTaskDetails.pcTaskName, percentage, (stackSize - xTaskDetails.usStackHighWaterMark) *4, stackSize * 4);
 }
 
+// True only when the production serial reads blank five times, so one bad read on a sagging supply does not
+// overwrite the production data
+static bool Production_SerialIsBlank(void)
+{
+	volatile const uint32_t *serial = (volatile const uint32_t *)&PRODUCTION_SERIAL;
+
+	for(int i = 0; i < 5; i++)
+	{
+		if(*serial != 0xFFFFFFFF)
+			return false;
+		delay_ms(1);
+	}
+	return true;
+}
+
 int main(void)
 {	
 #ifdef DEBUG	
 	boot_data.magic = BOOT_MAGIC_VALUE;
 	boot_data.reset_cause = RESET_CAUSE_POWER_UP;
+#endif
+
+#ifdef BOD_ENABLED
+	// Enabled first thing (SUPC is clocked and not write-protected out of reset), so every NVM access below
+	// (user page check/write, SmartEEPROM, production data) runs with the brown-out reset armed.
+	// Left alone when the user row already enabled it with the same values.
+	bod33_set_runtime(BOD_LEVEL, BOD33_ACTION_RESET, BOD_HYST);
 #endif
 
 	boot_data.last_code_copy = boot_data.last_code;
@@ -165,21 +187,21 @@ int main(void)
 	atmel_start_init();
 
 	if(Eeprom_init())			// If fuses are set, restart
-	{
-#ifdef BOD_ENABLED		
-		bod33_ensure(BOD33_LEVEL_FROM_VOLTAGE(2.8f), BOD33_ACTION_RESET, BOD33_HYST_ON);
-#endif
 		NVIC_SystemReset();
-	}
-#ifdef BOD_ENABLED	
-	else if(bod33_ensure(BOD33_LEVEL_FROM_VOLTAGE(2.8f), BOD33_ACTION_RESET, BOD33_HYST_ON))
-		NVIC_SystemReset();
+
+#ifdef BOD_ENABLED
+	// BOD33 in the user row, so it also runs from power-on and guards the bootloader.
+	// Only on revision F and later: on A and D a watchdog/system reset can fail with BOD33 on in the user row
+	// (errata DS80000748 2.6.3), so those keep the runtime BOD only. Written once, with the runtime BOD at the
+	// same level armed and the supply checked; it takes effect at the next reset (no reset needed now).
+	if(bod33_userrow_safe() && !bod33_userrow_matches(BOD_LEVEL, BOD33_ACTION_RESET, BOD_HYST) && Eeprom_UserPageWriteAllowed())
+		bod33_userrow_write(BOD_LEVEL, BOD33_ACTION_RESET, BOD_HYST);
 #endif
 		
 	IziPlus_Module_SetFixtureParameters();
 	AppConfig_Init();
 
-	if(PRODUCTION_SERIAL == 0xFFFFFFFF)
+	if(Production_SerialIsBlank() && Eeprom_UserPageWriteAllowed())	// Only on a really blank serial and a stable supply
 	{
 		Production_Write((rand_sync_read32(&RAND_0) & 0xFFFF) + 0x0BCD0000, "Auto gen.", 'T', 0, "-");
 	}

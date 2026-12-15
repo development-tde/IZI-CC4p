@@ -43,7 +43,7 @@ Both configurations keep `DEBUG_UART=0`, so no build has trace output (see Trace
 
 ### RTOS tasks
 
-`main.c`: `atmel_start_init()` → `Eeprom_init()` + `bod33_ensure(2.8 V)` (`BOD_ENABLED`) → `IziPlus_Module_SetFixtureParameters()` → `AppConfig_Init()` → auto-generate a production serial if `PRODUCTION_SERIAL == 0xFFFFFFFF` → `DMA_Init()`, `timing_init()`, `State_Init()`, `IziInput_Init()`, `IziPlus_Init()`, `StepDown_Init()` → `vTaskStartScheduler()`. The task enum in `includes.h` (`os_report_task_t`, mask `OS_REPORT_ALLTASKS 0x1F`) versus what is actually created:
+`main.c`: `bod33_set_runtime(2.9 V, hyst 8)` → `atmel_start_init()` → `Eeprom_init()` → BOD33 into the user row on revision F+ (`BOD_ENABLED`) → `IziPlus_Module_SetFixtureParameters()` → `AppConfig_Init()` → auto-generate a production serial if `PRODUCTION_SERIAL` reads blank 5 times and the supply is ok → `DMA_Init()`, `timing_init()`, `State_Init()`, `IziInput_Init()`, `IziPlus_Init()`, `StepDown_Init()` → `vTaskStartScheduler()`. The task enum in `includes.h` (`os_report_task_t`, mask `OS_REPORT_ALLTASKS 0x1F`) versus what is actually created:
 
 | Enum | Task name | File | Priority / stack | Created? |
 |------|-----------|------|------------------|----------|
@@ -86,7 +86,7 @@ Compiled from `..\..\IZI-Lib-sam\` by the `.cproj` (mechanism and APIs: `C:\proj
 
 | Flag | Value / state | Effect |
 |------|---------------|--------|
-| `BOD_ENABLED` | on | `bod33_ensure(BOD33_LEVEL_FROM_VOLTAGE(2.8f), …)` in `main.c` |
+| `BOD_ENABLED`, `BOD_LEVEL` 2.9 V, `BOD_HYST` 8 (48 mV) | on | runtime BOD33 armed first thing in `main()` (`bod33_set_runtime`); after `Eeprom_init()` written once into the user row (runs from power-on, also in the bootloader) only on silicon revision F or later (`bod33_userrow_safe()`; errata DS80000748 2.6.3 on A/D), with `Eeprom_UserPageWriteAllowed()` and a read-back (same scheme as IZI-PowerCom 1.2.88) |
 | `IZIOUTPUT_SRC`, `IZIOUTPUT_SRC_IZI 0`, `IZIOUTPUT_SRC_DMX 1` | on | two-source `izi_output.c` level buffer |
 | `DMA_CHANNELS 2`, `USART1_DMA`, `USART1_DMA_CHANNEL 0` | on | DMA TX for the modem UART |
 | `DCBM1_UART_INIT/PUTC/PUTBFR` = `Usart1_*`, `USART1_BAUD` (default `2*460800`) | on | DCB1M bound to USART1 at 921600 |

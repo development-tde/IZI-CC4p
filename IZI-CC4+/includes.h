@@ -11,6 +11,8 @@
 
 //#define DCBM1_TRACE_ENABLE
 #define BOD_ENABLED
+#define BOD_LEVEL				BOD33_LEVEL_FROM_VOLTAGE(2.9f)		// 233: 2898 mV falling (datasheet spread about +-3 %)
+#define BOD_HYST				8									// 8 x 6 mV = 48 mV: 2946 mV rising
 
 #define IZIOUTPUT_SRC
 #define IZIOUTPUT_SRC_IZI	0
