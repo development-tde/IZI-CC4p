@@ -4,6 +4,30 @@
     <Source Repo="." />
     <Source Repo="..\IZI-Lib-sam" />
   </Sources>
+  <Release Version="1.2.85" Classification="Important" Status="Draft">
+    <ReleaseDate>2026-12-15T00:00:00+01:00</ReleaseDate>
+    <Notes>
+      <Summary>This release protects the IZI-DriveCC4+ against a power cut with a slowly falling supply and makes the forward-voltage monitor read 0 V on an output that is off, so the hardware can be checked in production.</Summary>
+      <NewFeatures />
+      <Enhancements>
+        <Item>The brown-out protection now resets the processor below 2.9 V (was 2.8 V) with 48 mV hysteresis. On processor revision F and later it is stored permanently in the processor once, so it also protects the start-up before the firmware runs; on older revisions (A, D) it is set by the firmware at every start, because of a processor erratum.</Item>
+        <Item>The firmware files are now named IZI-DriveCC4+, like the IZI-DriveCC2+.</Item>
+      </Enhancements>
+      <BugFixes>
+        <Item>A mains power cut with a slowly falling supply could corrupt the internal configuration or the production data, after which only reprogramming brought the fixture back. The brown-out protection is now active from the very first moment after start-up, and the one-time internal configuration and the automatic serial number are only written on a stable supply.</Item>
+        <Item>Earlier versions stored the brown-out protection permanently on every processor revision; on revisions A and D that can stop a watchdog restart from working. It is now only stored permanently on revision F and later.</Item>
+        <Item>The "Forward voltage" monitor of an output that is off now reads 0 V, instead of the last voltage measured while it was on (about 12 V).</Item>
+      </BugFixes>
+      <KnownIssues>
+        <Item>Fixtures with processor revision A or D that already received the permanent brown-out protection from an earlier version keep it; only a programmer can remove it.</Item>
+      </KnownIssues>
+    </Notes>
+    <Dependencies />
+    <Revisions>
+      <Revision Repo="." Commit="c8dff7eb64d22f31dbb229c50f35fdd27f783c17" />
+      <Revision Repo="..\IZI-Lib-sam" Commit="064739c11f7e133d6f9c9e67f6fde0cbb7171a3c" />
+    </Revisions>
+  </Release>
   <Release Version="1.2.81" Classification="Important" Status="Released">
     <ReleaseDate>2026-10-30T00:00:00+01:00</ReleaseDate>
     <Notes>
