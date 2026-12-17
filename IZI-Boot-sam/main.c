@@ -92,8 +92,34 @@ void WD_Refresh()
 	//wdt_feed(&WDT_0);			this routine takes very long because it waits for a sync of something which takes more than 2ms, super weird...
 }
 
+#define BOOT_BOD33_LEVEL	233			// 1.5 V + 233 x 6 mV = 2898 mV falling, as the app (BOD_LEVEL = BOD33_LEVEL_FROM_VOLTAGE(2.9f))
+#define BOOT_BOD33_HYST		8			// 8 x 6 mV = 48 mV: 2946 mV rising, as the app (BOD_HYST)
+
+/*
+ * BOD33 reset armed first thing after every reset, so the bootloader (CRC checks and above all the mirror copy,
+ * seconds of flash erases and writes) runs protected against a slowly falling supply. Runtime only (SUPC), not
+ * the user row: on silicon revisions A and D a reset can fail with BOD33 on in the user row (errata DS80000748
+ * 2.6.3); the app has run the runtime BOD33 on revision D for a long time. Same values as the app, so its
+ * bod33_set_runtime() finds them matching and leaves the BOD alone; left alone here as well when it already
+ * matches (user row or a previous start), so there is no unprotected moment.
+ */
+static void Boot_Bod33Enable(void)
+{
+	if(SUPC->BOD33.bit.ENABLE && SUPC->BOD33.bit.LEVEL == BOOT_BOD33_LEVEL && SUPC->BOD33.bit.ACTION == SUPC_BOD33_ACTION_RESET_Val &&
+	   SUPC->BOD33.bit.HYST == BOOT_BOD33_HYST)
+		return;
+	SUPC->BOD33.bit.ENABLE = 0;
+	SUPC->BOD33.bit.LEVEL  = BOOT_BOD33_LEVEL;
+	SUPC->BOD33.bit.ACTION = SUPC_BOD33_ACTION_RESET_Val;
+	SUPC->BOD33.bit.HYST   = BOOT_BOD33_HYST;
+	SUPC->BOD33.bit.ENABLE = 1;
+	while(SUPC->STATUS.bit.BOD33RDY == 0) { }
+}
+
 int main(void)
 {
+	Boot_Bod33Enable();			// Before anything else, also before the jump to the app
+
 	if(boot_data.action == BOOT_ACTION_STARTAPP && boot_data.magic == BOOT_MAGIC_VALUE)
 	{
 		boot_data.action = BOOT_ACTION_NONE;

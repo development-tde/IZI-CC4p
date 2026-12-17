@@ -1384,7 +1384,7 @@ LOAD c:/program files (x86)/atmel/studio/7.0/toolchain/arm/arm-gnu-toolchain/bin
 LOAD c:/program files (x86)/atmel/studio/7.0/toolchain/arm/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/6.3.1/thumb/v7e-m/crtn.o
                 0x00001000                STACK_SIZE = DEFINED (STACK_SIZE)?STACK_SIZE:DEFINED (__stack_size__)?__stack_size__:0x1000
 
-.text           0x00000000      0xd80
+.text           0x00000000      0xdec
                 0x00000000                . = ALIGN (0x4)
                 0x00000000                _sfixed = .
  *(.vectors .vectors.*)
@@ -1637,75 +1637,75 @@ LOAD c:/program files (x86)/atmel/studio/7.0/toolchain/arm/arm-gnu-toolchain/bin
                 0x00000920       0x2c main.o
                 0x00000920                WD_Refresh
  .text.startup.main
-                0x0000094c      0x1a4 main.o
+                0x0000094c      0x210 main.o
                 0x0000094c                main
  .text.Crc16Fast
-                0x00000af0       0x28 C:\projects\trunk\Izi-Lib-sam\Release\libIZI-Lib-sam.a(crc.o)
-                0x00000af0                Crc16Fast
+                0x00000b5c       0x28 C:\projects\trunk\Izi-Lib-sam\Release\libIZI-Lib-sam.a(crc.o)
+                0x00000b5c                Crc16Fast
  .text.__libc_init_array
-                0x00000b18       0x48 c:/program files (x86)/atmel/studio/7.0/toolchain/arm/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/6.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m\libc_nano.a(lib_a-init.o)
-                0x00000b18                __libc_init_array
+                0x00000b84       0x48 c:/program files (x86)/atmel/studio/7.0/toolchain/arm/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/6.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m\libc_nano.a(lib_a-init.o)
+                0x00000b84                __libc_init_array
  *(.glue_7t)
- .glue_7t       0x00000b60        0x0 linker stubs
+ .glue_7t       0x00000bcc        0x0 linker stubs
  *(.glue_7)
- .glue_7        0x00000b60        0x0 linker stubs
+ .glue_7        0x00000bcc        0x0 linker stubs
  *(.rodata .rodata* .gnu.linkonce.r.*)
- .rodata        0x00000b60      0x200 C:\projects\trunk\Izi-Lib-sam\Release\libIZI-Lib-sam.a(crc.o)
-                0x00000b60                crc16Table
+ .rodata        0x00000bcc      0x200 C:\projects\trunk\Izi-Lib-sam\Release\libIZI-Lib-sam.a(crc.o)
+                0x00000bcc                crc16Table
  *(.ARM.extab* .gnu.linkonce.armextab.*)
-                0x00000d60                . = ALIGN (0x4)
+                0x00000dcc                . = ALIGN (0x4)
  *(.init)
- .init          0x00000d60        0x4 c:/program files (x86)/atmel/studio/7.0/toolchain/arm/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/6.3.1/thumb/v7e-m/crti.o
-                0x00000d60                _init
- .init          0x00000d64        0x8 c:/program files (x86)/atmel/studio/7.0/toolchain/arm/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/6.3.1/thumb/v7e-m/crtn.o
-                0x00000d6c                . = ALIGN (0x4)
-                0x00000d6c                __preinit_array_start = .
+ .init          0x00000dcc        0x4 c:/program files (x86)/atmel/studio/7.0/toolchain/arm/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/6.3.1/thumb/v7e-m/crti.o
+                0x00000dcc                _init
+ .init          0x00000dd0        0x8 c:/program files (x86)/atmel/studio/7.0/toolchain/arm/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/6.3.1/thumb/v7e-m/crtn.o
+                0x00000dd8                . = ALIGN (0x4)
+                0x00000dd8                __preinit_array_start = .
  *(.preinit_array)
-                0x00000d6c                __preinit_array_end = .
-                0x00000d6c                . = ALIGN (0x4)
-                0x00000d6c                __init_array_start = .
+                0x00000dd8                __preinit_array_end = .
+                0x00000dd8                . = ALIGN (0x4)
+                0x00000dd8                __init_array_start = .
  *(SORT(.init_array.*))
  *(.init_array)
- .init_array    0x00000d6c        0x4 c:/program files (x86)/atmel/studio/7.0/toolchain/arm/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/6.3.1/thumb/v7e-m/crtbegin.o
-                0x00000d70                __init_array_end = .
-                0x00000d70                . = ALIGN (0x4)
+ .init_array    0x00000dd8        0x4 c:/program files (x86)/atmel/studio/7.0/toolchain/arm/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/6.3.1/thumb/v7e-m/crtbegin.o
+                0x00000ddc                __init_array_end = .
+                0x00000ddc                . = ALIGN (0x4)
  *crtbegin.o(.ctors)
  *(EXCLUDE_FILE(*crtend.o) .ctors)
  *(SORT(.ctors.*))
  *crtend.o(.ctors)
-                0x00000d70                . = ALIGN (0x4)
+                0x00000ddc                . = ALIGN (0x4)
  *(.fini)
- .fini          0x00000d70        0x4 c:/program files (x86)/atmel/studio/7.0/toolchain/arm/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/6.3.1/thumb/v7e-m/crti.o
-                0x00000d70                _fini
- .fini          0x00000d74        0x8 c:/program files (x86)/atmel/studio/7.0/toolchain/arm/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/6.3.1/thumb/v7e-m/crtn.o
-                0x00000d7c                . = ALIGN (0x4)
-                0x00000d7c                __fini_array_start = .
+ .fini          0x00000ddc        0x4 c:/program files (x86)/atmel/studio/7.0/toolchain/arm/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/6.3.1/thumb/v7e-m/crti.o
+                0x00000ddc                _fini
+ .fini          0x00000de0        0x8 c:/program files (x86)/atmel/studio/7.0/toolchain/arm/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/6.3.1/thumb/v7e-m/crtn.o
+                0x00000de8                . = ALIGN (0x4)
+                0x00000de8                __fini_array_start = .
  *(.fini_array)
- .fini_array    0x00000d7c        0x4 c:/program files (x86)/atmel/studio/7.0/toolchain/arm/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/6.3.1/thumb/v7e-m/crtbegin.o
+ .fini_array    0x00000de8        0x4 c:/program files (x86)/atmel/studio/7.0/toolchain/arm/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/6.3.1/thumb/v7e-m/crtbegin.o
  *(SORT(.fini_array.*))
-                0x00000d80                __fini_array_end = .
+                0x00000dec                __fini_array_end = .
  *crtbegin.o(.dtors)
  *(EXCLUDE_FILE(*crtend.o) .dtors)
  *(SORT(.dtors.*))
  *crtend.o(.dtors)
-                0x00000d80                . = ALIGN (0x4)
-                0x00000d80                _efixed = .
+                0x00000dec                . = ALIGN (0x4)
+                0x00000dec                _efixed = .
                 [!provide]                PROVIDE (__exidx_start, .)
 
-.vfp11_veneer   0x00000d80        0x0
- .vfp11_veneer  0x00000d80        0x0 linker stubs
+.vfp11_veneer   0x00000dec        0x0
+ .vfp11_veneer  0x00000dec        0x0 linker stubs
 
-.v4_bx          0x00000d80        0x0
- .v4_bx         0x00000d80        0x0 linker stubs
+.v4_bx          0x00000dec        0x0
+ .v4_bx         0x00000dec        0x0 linker stubs
 
-.iplt           0x00000d80        0x0
- .iplt          0x00000d80        0x0 c:/program files (x86)/atmel/studio/7.0/toolchain/arm/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/6.3.1/thumb/v7e-m/crtbegin.o
+.iplt           0x00000dec        0x0
+ .iplt          0x00000dec        0x0 c:/program files (x86)/atmel/studio/7.0/toolchain/arm/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/6.3.1/thumb/v7e-m/crtbegin.o
 
 .ARM.exidx
  *(.ARM.exidx* .gnu.linkonce.armexidx.*)
                 [!provide]                PROVIDE (__exidx_end, .)
-                0x00000d80                . = ALIGN (0x4)
-                0x00000d80                _etext = .
+                0x00000dec                . = ALIGN (0x4)
+                0x00000dec                _etext = .
 
 .bootloadersection
                 0x00000000        0x0
@@ -1743,8 +1743,8 @@ LOAD c:/program files (x86)/atmel/studio/7.0/toolchain/arm/arm-gnu-toolchain/bin
 .jcr            0x00004000        0x0
  .jcr           0x00004000        0x0 c:/program files (x86)/atmel/studio/7.0/toolchain/arm/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/6.3.1/thumb/v7e-m/crtbegin.o
 
-.igot.plt       0x00000d80        0x0 load address 0x00004000
- .igot.plt      0x00000d80        0x0 c:/program files (x86)/atmel/studio/7.0/toolchain/arm/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/6.3.1/thumb/v7e-m/crtbegin.o
+.igot.plt       0x00000dec        0x0 load address 0x00004000
+ .igot.plt      0x00000dec        0x0 c:/program files (x86)/atmel/studio/7.0/toolchain/arm/arm-gnu-toolchain/bin/../lib/gcc/arm-none-eabi/6.3.1/thumb/v7e-m/crtbegin.o
 
 .mirrorsection  0x00022000        0x0
                 0x00022000                . = ALIGN (0x4)
@@ -1753,7 +1753,7 @@ LOAD c:/program files (x86)/atmel/studio/7.0/toolchain/arm/arm-gnu-toolchain/bin
                 0x00022000                . = ALIGN (0x4)
                 0x00022000                _emirrorsection = .
 
-.relocate       0x20002200        0x0 load address 0x00000d80
+.relocate       0x20002200        0x0 load address 0x00000dec
                 0x20002200                . = ALIGN (0x4)
                 0x20002200                _srelocate = .
  *(.ramfunc .ramfunc.*)
