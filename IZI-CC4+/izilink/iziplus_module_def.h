@@ -242,4 +242,8 @@ void IziPlus_Module_SafetyOff_Chx(uint8_t idx, uint16_t time);
 bool IziPlus_Module_IsChangeover();
 bool IziPlus_Module_IsDual();
 
+#ifdef BOD_ENABLED
+extern uint16_t bod_status_code;			// main.c: BOD state for the Trace monitor (ref 43)
+#endif
+
 #endif /* IZIPLUS_MODULE_DEF_H_ */

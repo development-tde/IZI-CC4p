@@ -834,7 +834,11 @@ uint8_t IziPlus_Module_MonitorValue(uint8_t ref, uint8_t *bfr)
 	}
 	else if(ref == 43)			// Trace/Debug 16-bit value
 	{
+#ifdef BOD_ENABLED
+		uint16_t dbg = bod_status_code;			// BOD state (bod33_status_code(), e.g. 5001 = rev F, user row set)
+#else
 		uint16_t dbg = stepdown_ctrl_chx[0].test;
+#endif
 		bfr[0] = (uint8_t)(dbg >> 0);
 		bfr[1] = (uint8_t)(dbg >> 8);
 		return 2;

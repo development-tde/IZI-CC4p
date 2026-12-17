@@ -13,6 +13,7 @@
 #define BOD_ENABLED
 #define BOD_LEVEL				BOD33_LEVEL_FROM_VOLTAGE(2.9f)		// 233: 2898 mV falling (datasheet spread about +-3 %)
 #define BOD_HYST				8									// 8 x 6 mV = 48 mV: 2946 mV rising
+#define BOD_USERROW_WRITE_SECURED									// bod.c may write the BOD33 user row on a secured chip too (bench test 2026-12-17 on a secured PowerCom, rev F)
 
 #define IZIOUTPUT_SRC
 #define IZIOUTPUT_SRC_IZI	0

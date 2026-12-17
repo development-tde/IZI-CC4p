@@ -166,6 +166,10 @@ static bool Production_SerialIsBlank(void)
 	return true;
 }
 
+#ifdef BOD_ENABLED
+uint16_t bod_status_code;				// bod33_status_code() of this start, shown in the Trace monitor (ref 43)
+#endif
+
 int main(void)
 {	
 #ifdef DEBUG	
@@ -193,9 +197,13 @@ int main(void)
 	// BOD33 in the user row, so it also runs from power-on and guards the bootloader.
 	// Only on revision F and later: on A and D a watchdog/system reset can fail with BOD33 on in the user row
 	// (errata DS80000748 2.6.3), so those keep the runtime BOD only. Written once, with the runtime BOD at the
-	// same level armed and the supply checked; it takes effect at the next reset (no reset needed now).
-	if(bod33_userrow_safe() && !bod33_userrow_matches(BOD_LEVEL, BOD33_ACTION_RESET, BOD_HYST) && Eeprom_UserPageWriteAllowed())
-		bod33_userrow_write(BOD_LEVEL, BOD33_ACTION_RESET, BOD_HYST);
+	// same level armed and the supply checked; it takes effect at the next reset (no reset needed now). Also on a
+	// secured chip (BOD_USERROW_WRITE_SECURED). The result is shown in the Trace monitor (ref 43, bod_status_code).
+	bool bod_userrow_at_start = bod33_userrow_matches(BOD_LEVEL, BOD33_ACTION_RESET, BOD_HYST);
+	int bod_userrow_res = 0;
+	if(bod33_userrow_safe() && !bod_userrow_at_start && Eeprom_UserPageWriteAllowed())
+		bod_userrow_res = bod33_userrow_write(BOD_LEVEL, BOD33_ACTION_RESET, BOD_HYST);
+	bod_status_code = bod33_status_code(bod_userrow_at_start, bod_userrow_res);
 #endif
 		
 	IziPlus_Module_SetFixtureParameters();
