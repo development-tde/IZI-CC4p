@@ -4,8 +4,8 @@
     <Source Repo="." />
     <Source Repo="..\IZI-Lib-sam" />
   </Sources>
-  <Release Version="1.2.85" Classification="Important" Status="Draft">
-    <ReleaseDate>2026-12-15T00:00:00+01:00</ReleaseDate>
+  <Release Version="1.2.86" Classification="Important" Status="Released">
+    <ReleaseDate>2026-12-18T00:00:00+01:00</ReleaseDate>
     <Notes>
       <Summary>This release protects the IZI-DriveCC4+ against a power cut with a slowly falling supply and makes the forward-voltage monitor read 0 V on an output that is off, so the hardware can be checked in production.</Summary>
       <NewFeatures />
@@ -24,8 +24,8 @@
     </Notes>
     <Dependencies />
     <Revisions>
-      <Revision Repo="." Commit="c8dff7eb64d22f31dbb229c50f35fdd27f783c17" />
-      <Revision Repo="..\IZI-Lib-sam" Commit="064739c11f7e133d6f9c9e67f6fde0cbb7171a3c" />
+      <Revision Repo="." Commit="7c0d15317677d6d51f0121b9e207c1f8016b4394" />
+      <Revision Repo="..\IZI-Lib-sam" Commit="42a822f0af29968755cf20c2b055d412287dcb19" />
     </Revisions>
   </Release>
   <Release Version="1.2.81" Classification="Important" Status="Released">
